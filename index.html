@@ -83,6 +83,25 @@ a.ft{display:block;color:inherit;text-decoration:none}a.ft b::after{content:" �
 .wall{animation-name:wall}@keyframes wall{0%,34%{opacity:0}37%,97%{opacity:1}100%{opacity:0}}
 .s2{animation-name:s2}.s3{animation-name:s3}@keyframes s2{0%,32%{opacity:.18}36%,97%{opacity:1}100%{opacity:.18}}@keyframes s3{0%,65%{opacity:.18}69%,97%{opacity:1}100%{opacity:.18}}
 @media(prefers-reduced-motion:reduce){.an [class]{animation:none!important}.an .p1,.an .p2{opacity:0}}
+
+/* 一項一頁 */
+#home>.band{padding-block:clamp(20px,3vh,36px)}#home h1{font-size:clamp(30px,3.6vw,42px)}#home h2{font-size:clamp(26px,2.8vw,32px)}
+#home .steps{margin-top:20px}#home .steps li{padding-top:12px}#home .steps b.n{font-size:34px}#home .steps h3{margin:6px 0 4px}#home .hero .top p{margin-top:10px!important;margin-bottom:0}
+nav a[aria-current]{background:var(--btn);color:#fff;font-weight:700}nav a[aria-current]:hover{background:var(--btn);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;border-bottom:3px solid var(--btn)}
+.tabs a{padding:9px 18px;min-height:44px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700}
+.tabs a:hover{color:var(--blue)}.tabs a[aria-current]{background:var(--btn);border-color:var(--btn);color:#fff}
+.panel{padding-top:18px}#home .panel .steps{margin-top:0}
+.panel video{max-height:52vh;background:#000}#home .shot{margin:0;text-align:center}#home .shot img{width:auto;max-width:100%;max-height:58vh;margin-inline:auto}
+.feat.one{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,56px);margin-top:0}
+#lazy video{max-height:52vh;background:#000}#health img{width:auto!important;max-height:56vh}
+.risk.band{padding-block:0}.risk details{border:0!important}.risk summary{font-size:15px;padding:10px 0;font-weight:500}.risk ul{font-size:15px}
+@media(min-width:701px){#home .hero .top{align-items:center}#home .get .btn{min-height:54px;font-size:19px}#home .get small{margin-top:6px;font-size:14px}.tabs{margin-top:14px}.panel{padding-top:14px}#home .panel .steps li{border-top:0;padding-top:0}
+#film video{max-height:34vh}#film .two p{margin-top:8px!important;margin-bottom:0}#film .do{padding:9px 0}#home .shot img{max-height:44vh}#home .toc{margin-top:12px;row-gap:14px}#home .toc h3{padding-bottom:4px}#home .toc:not(.feat) a{padding:5px 0;font-size:16px;line-height:1.5}
+#faq h2{margin-bottom:10px!important}#faq summary{padding:9px 0}#faq details>div{padding-bottom:10px}#api .say{padding:14px 18px;margin-bottom:10px}#api .say p{margin-bottom:10px}
+.doc.fx{columns:2;column-gap:36px}.doc.fx>h1,.doc.fx>.pn,.doc.fx>p:first-child{column-span:all}.doc.fx>h1{font-size:30px;margin-bottom:10px}.doc.fx>p:first-child{margin:0 0 4px}.doc.fx h2{font-size:21px;margin:14px 0 6px;break-after:avoid}.doc.fx li{margin-bottom:3px;break-inside:avoid}.doc.fx ul{margin:0 0 10px}.doc.fx img,.doc.fx .an{break-inside:avoid}.doc.fx .pn{display:none}.doc.fx p{margin-bottom:.6em}
+#reader:has(.fx){padding-block:20px}.side:has(+div .fx){font-size:15px;max-height:calc(100vh - 176px)}.side:has(+div .fx) a{padding:4px 0}.doc.fx>img,.doc.fx p img{width:auto;max-height:24vh}.doc.fx .an{width:auto;max-height:34vh}.doc.fx{line-height:1.6}.doc.fx .btn{min-height:42px;padding:6px 18px;font-size:16px}}
+@media(max-width:700px){#home .steps.three{row-gap:14px}#home .steps b.n{font-size:26px;float:left;margin-right:10px;line-height:1.3}#home .steps li{padding-top:8px}#home .toc:not(.feat) a{padding:7px 0}.feat.one{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 12px;font-size:15.5px}}
 </style></head><body>
 <header><div class="in"><a class="brand" href="#top"><img src="img/logo.webp" alt="" width="36" height="36"><span>JOption 下單機</span></a>
 <nav aria-label="主選單"><a href="#download">下載</a><a href="#start">第一次用</a><a href="#lazy">懶人包</a><a href="#update">更新</a><a href="#manual">操作手冊</a><a href="#health">健檢工具</a><a href="#faq">常見問題</a></nav></div></header>
@@ -93,21 +112,26 @@ a.ft{display:block;color:inherit;text-decoration:none}a.ft b::after{content:" �
 <p style="margin-top:20px">台指選擇權的自動下單程式，裝在你自己的電腦。</p></div>
 <div class="get" id="download"><a class="btn" data-dl href="#download">下載安裝檔</a>
 <small><b>安裝時會自動裝最新版。</b><br>Windows 10／11，64 位元。只能用在電腦上，手機不行。<span id="dnote" hidden><br>下載準備中。</span></small></div></div>
-<ol class="steps three" id="install">
+<div class="tabs" role="navigation" aria-label="下載的小頁籤"><a href="#install">安裝步驟</a><a href="#film">安裝影片和金鑰</a><a href="#api">API 怎麼申請</a></div>
+<div class="panel" id="install"><ol class="steps three">
 <li><b class="n">1</b><h3>先申請 API</h3><p>用手機「富邦e點通」或電腦版「E+」，線上簽「API 使用風險暨聲明書」。沒有開通，密碼打對也登不進去。</p></li>
 <li><b class="n">2</b><h3>安裝，順便辦好憑證</h3><p>按「下載安裝檔」，點兩下打開，再按「安裝」。跳出「已保護您的電腦」時，按「其他資訊」，再按「仍要執行」。</p><p style="margin-top:10px"><b>第一次登入時申請憑證：</b>用「富邦憑證e總管」申請。會得到一個檔名是身分證號的 .pfx 憑證檔，程式會自己找到它。</p></li>
 <li><b class="n">3</b><h3>大功告成</h3><p>看到綠色打勾，就可以登入。第一次登入一定是模擬帳戶，單子不會送出去。看懂它怎麼下單，再考慮實單。</p></li>
-</ol>
-<div class="two" style="margin-top:46px;align-items:start"><div><video controls playsinline preload="none" poster="img/install.jpg" width="1920" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block" aria-label="安裝教學影片"><source src="img/install.mp4" type="video/mp4"></video><p style="font-size:15px;color:var(--mute);margin-top:10px">一分鐘安裝教學，有旁白和字幕。</p></div>
+</ol></div>
+<div class="panel" id="film"><div class="two" style="align-items:start"><div><video controls playsinline preload="none" poster="img/install.jpg" width="1920" height="1080" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block" aria-label="安裝教學影片"><source src="img/install.mp4" type="video/mp4"></video><p style="font-size:15px;color:var(--mute);margin-top:10px">一分鐘安裝教學，有旁白和字幕。</p></div>
 <div><h3 style="margin-bottom:10px">要有金鑰，策略才能下實單</h3><div class="do"><b>沒有金鑰</b><p>只能用模擬單和手工單。</p></div><div class="do" style="border-bottom:1px solid var(--line)"><b>有金鑰</b><p>策略可以正式下實單。</p></div><p style="margin-top:14px">金鑰是使用授權，請問你的富邦期貨營業員。</p></div></div>
-<h3 style="margin:40px 0 10px">不知道 API 怎麼申請？傳這段給營業員</h3><div class="say"><p id="ask">你好，我要用程式下單，想開通期貨選擇權的 API。請問要簽哪些文件、要不要做連線測試、多久可以用？</p><button class="copy" data-copy="ask" id="copy-ask">複製這段話</button></div><p style="font-size:15px;color:var(--mute)">API 和憑證的做法，整理自富邦公開的 <a href="https://www.fbs.com.tw/TradeAPI/docs/trading-future/prepare/" target="_blank" rel="noopener">API 事前準備</a>。規定會變，以營業員說的為準。</p>
+</div><div class="panel" id="api"><h3 style="margin:0 0 10px">不知道 API 怎麼申請？傳這段給營業員</h3><div class="say"><p id="ask">你好，我要用程式下單，想開通期貨選擇權的 API。請問要簽哪些文件、要不要做連線測試、多久可以用？</p><button class="copy" data-copy="ask" id="copy-ask">複製這段話</button></div><p style="font-size:15px;color:var(--mute)">API 和憑證的做法，整理自富邦公開的 <a href="https://www.fbs.com.tw/TradeAPI/docs/trading-future/prepare/" target="_blank" rel="noopener">API 事前準備</a>。規定會變，以營業員說的為準。</p></div>
 </div></section>
 <div class="cap"><div class="in">本站是 JOption 的產品頁，不是富邦期貨的官方網站。</div></div>
 
 <section class="band yel" id="start"><div class="in"><h2>第一次用，先看它能幫你做什麼</h2><p style="margin-top:14px;max-width:46em">你先設好條件，程式負責盯盤、下單和通知。每一項都可以點進去，看動畫和說明。</p>
-<div class="shot"><picture><source media="(max-width:700px)" srcset="img/screen-s.webp"><img src="img/screen.webp" width="1920" height="1004" alt="JOption 主畫面：上面是帳務、部位、行情，中間是買權和賣權的報價表，下面是策略按鈕"></picture></div>
+<div class="tabs" role="navigation" aria-label="第一次用的小頁籤"><a href="#features">自動幫你做</a><a href="#market">一眼看懂盤勢</a><a href="#easy">省事、安心</a><a href="#screen">主畫面長這樣</a></div>
+<div class="panel" id="features"><div class="feat one"><a class="ft" href="#m-lazy"><b>當沖懶人包</b><p>進場、平衡、出場，照你排的時間接著跑。</p></a><a class="ft" href="#f-balance"><b>自動平衡</b><p>Call 或 Put 一邊太重，自動平倉拉回你設的範圍。</p></a><a class="ft" href="#f-combo"><b>自動組單</b><p>每 10 秒看一次部位，能組的自動組成組合單，節省保證金。要另外裝一個元件，先問官方客服。</p></a><a class="ft" href="#f-stop"><b>停利停損</b><p>獲利率碰到你設的停利或停損，就提前出場。</p></a></div></div>
+<div class="panel" id="market"><div class="feat one"><a class="ft" href="#f-tv"><b>時間價值變化</b><p>看時間價值現在是膨脹還是縮回，點一下有走勢圖。</p></a><a class="ft" href="#f-atm"><b>價平和</b><p>價平 Call 加 Put 的價錢，看市場現在給多少權利金。</p></a><a class="ft" href="#f-vix"><b>波動率</b><p>台指選擇權波動率指數，跟報價放在同一個畫面。</p></a><a class="ft" href="#f-slip"><b>滑價大不大</b><p>綠、黃、紅三顆燈，下單前先看買賣價差。</p></a><a class="ft" href="#f-payoff"><b>到價損益圖</b><p>指數漲跌到哪裡，部位賺賠多少，先看圖。</p></a></div></div>
+<div class="panel" id="easy"><div class="feat one"><a class="ft" href="#f-tg"><b>自動傳 Telegram</b><p>登入、成交、斷線都會通知，也能定時傳報表。</p></a><a class="ft" href="#f-sim"><b>模擬帳戶</b><p>用真的行情練習，單子不會送出去。</p></a><a class="ft" href="#f-halt"><b>停止下單</b><p>按一下，什麼新單都不送。</p></a><a class="ft" href="#m-update"><b>一鍵更新</b><p>有新版會提醒，按一下就更新，設定都留著。</p></a><a class="ft" href="#f-report"><b>一鍵報錯</b><p>有問題按一下，把紀錄傳給工程師查。</p></a></div></div>
+<div class="panel" id="screen"><div class="shot"><picture><source media="(max-width:700px)" srcset="img/screen-s.webp"><img src="img/screen.webp" width="1920" height="1004" alt="JOption 主畫面：上面是帳務、部位、行情，中間是買權和賣權的報價表，下面是策略按鈕"></picture></div>
 <p style="font-size:14px;color:var(--mute);margin:8px 0 0">畫面用的是假報價。</p>
-<div class="toc feat" id="features"><div><h3>自動幫你做</h3><a class="ft" href="#m-lazy"><b>當沖懶人包</b><p>進場、平衡、出場，照你排的時間接著跑。</p></a><a class="ft" href="#f-balance"><b>自動平衡</b><p>Call 或 Put 一邊太重，自動平倉拉回你設的範圍。</p></a><a class="ft" href="#f-combo"><b>自動組單</b><p>每 10 秒看一次部位，能組的自動組成組合單，節省保證金。要另外裝一個元件，先問官方客服。</p></a><a class="ft" href="#f-stop"><b>停利停損</b><p>獲利率碰到你設的停利或停損，就提前出場。</p></a></div><div><h3>一眼看懂盤勢</h3><a class="ft" href="#f-tv"><b>時間價值變化</b><p>看時間價值現在是膨脹還是縮回，點一下有走勢圖。</p></a><a class="ft" href="#f-atm"><b>價平和</b><p>價平 Call 加 Put 的價錢，看市場現在給多少權利金。</p></a><a class="ft" href="#f-vix"><b>波動率</b><p>台指選擇權波動率指數，跟報價放在同一個畫面。</p></a><a class="ft" href="#f-slip"><b>滑價大不大</b><p>綠、黃、紅三顆燈，下單前先看買賣價差。</p></a><a class="ft" href="#f-payoff"><b>到價損益圖</b><p>指數漲跌到哪裡，部位賺賠多少，先看圖。</p></a></div><div><h3>省事、安心</h3><a class="ft" href="#f-tg"><b>自動傳 Telegram</b><p>登入、成交、斷線都會通知，也能定時傳報表。</p></a><a class="ft" href="#f-sim"><b>模擬帳戶</b><p>用真的行情練習，單子不會送出去。</p></a><a class="ft" href="#f-halt"><b>停止下單</b><p>按一下，什麼新單都不送。</p></a><a class="ft" href="#m-update"><b>一鍵更新</b><p>有新版會提醒，按一下就更新，設定都留著。</p></a><a class="ft" href="#f-report"><b>一鍵報錯</b><p>有問題按一下，把紀錄傳給工程師查。</p></a></div></div>
+</div>
 </div></section>
 
 
@@ -127,11 +151,11 @@ a.ft{display:block;color:inherit;text-decoration:none}a.ft b::after{content:" �
 
 <section class="band" id="health"><div class="in two"><div><h2>歐大健檢工具</h2><p style="margin-top:18px">電腦跑很慢、下單機打不開、裝不起來，用這個小工具查原因。不用安裝，也不用輸入帳號和密碼，通常不到 1 分鐘。</p>
 <ol><li>點兩下打開，選「電腦相關」或「下單機相關」。</li><li>等它跑完，看結果。排在最上面的先處理。</li><li>不知道怎麼辦，按「要，傳給歐大」，把案件編號用 LINE 傳過來。</li></ol>
-<p>檢查時不會改你的電腦，也不會關掉下單機。你按了「修復」它才會修。</p>
+<p>檢查時不會改你的電腦，也不會關掉下單機。</p>
 <p><a class="btn" id="hbtn" href="#health">下載健檢工具</a></p><p id="hnote" style="font-size:15px;color:var(--mute)"></p></div>
 <div><img src="img/health.webp" alt="健檢工具的開始畫面：選電腦相關或下單機相關" style="border:1px solid var(--line);border-radius:12px;width:100%" loading="lazy"></div></div></section>
 
-<section class="band" id="faq" style="padding-top:0"><div class="in"><h2 style="margin-bottom:22px">常見問題</h2>
+<section class="band" id="faq"><div class="in"><h2 style="margin-bottom:22px">常見問題</h2>
 <details><summary>密碼打對了，還是登不進去</summary><div>最常見的是 API 還沒開通，先問你的富邦期貨營業員。再來檢查憑證檔和憑證密碼。登入畫面按「自我檢查」，會列出少了什麼。<a href="#m-password">看處理步驟</a></div></details>
 <details><summary>Windows 跳出「已保護您的電腦」</summary><div>先確認檔案是從這個網頁下載的。確認後按「其他資訊」，再按「仍要執行」。防毒軟體擋下來時，不要關掉防毒，先用 LINE 問歐大。</div></details>
 <details><summary>找不到憑證檔</summary><div>用富邦憑證e總管申請的，會放在 <code>C:\CAFubon\你的身分證號</code>。程式會先找那裡，再找桌面、下載、文件。還是沒有，按「瀏覽…」自己選。</div></details>
@@ -155,8 +179,7 @@ a.ft{display:block;color:inherit;text-decoration:none}a.ft b::after{content:" �
 <h2>問題找誰</h2><p>程式的問題，請客戶<a href="https://line.me/ti/p/MnAWXchQ7F" target="_blank" rel="noopener">加歐大的 LINE 客服</a>。出錯時先請客戶按「<a href="#m-report">一鍵報錯</a>」，或用<a href="#health">健檢工具</a>。</p></div></main>
 
 
-<section class="band risk"><div class="in two"><h2>用之前，先知道風險</h2><ul style="margin:0;padding-left:1.2em"><li>期貨和選擇權交易有風險。賣出選擇權的虧損，可能超過收到的權利金。</li><li>自動下單不會讓市場風險消失。斷線、當機、行情急動，都可能讓結果跟設定不一樣。</li><li>網站和手冊只說明功能，不是投資建議。圖上的數字都只是畫面。</li><li>每個策略都先用模擬帳戶跑過，盈虧由使用者自行負責。</li></ul></div></section>
-<footer class="band" style="padding-block:28px 48px"><div class="in"><a href="#staff">給富邦期貨營業員</a><a href="https://line.me/ti/p/MnAWXchQ7F" target="_blank" rel="noopener">歐大的 LINE 客服</a><p style="margin-top:10px">本站由 JOption（歐大）製作和維護，不是富邦期貨的官方網站。「富邦期貨」是該公司的名稱，這裡只用來說明程式連接哪一家期貨商。</p></div></footer>
+<section class="band risk"><div class="in"><details><summary>期貨和選擇權交易有風險，虧損可能超過收到的權利金。用之前，先知道風險</summary><div><ul style="margin:0;padding-left:1.2em"><li>期貨和選擇權交易有風險。賣出選擇權的虧損，可能超過收到的權利金。</li><li>自動下單不會讓市場風險消失。斷線、當機、行情急動，都可能讓結果跟設定不一樣。</li><li>網站和手冊只說明功能，不是投資建議。圖上的數字都只是畫面。</li><li>每個策略都先用模擬帳戶跑過，盈虧由使用者自行負責。</li></ul></div></details></div></section>
 
 <script src="release.js"></script><script src="manual.js"></script><script src="features.js"></script>
 <script>{
@@ -178,11 +201,17 @@ let jump='';
 document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){jump=j.dataset.j;if(j.getAttribute('href')===location.hash){e.preventDefault();go()}}
  const c=e.target.closest('[data-copy]');if(c)navigator.clipboard.writeText($('#'+c.dataset.copy).textContent).then(()=>c.textContent='已複製',()=>{getSelection().selectAllChildren($('#'+c.dataset.copy));c.textContent='已選取，請按複製'})});
 const F=window.FEATURES||[],fl=cur=>`<div><h3>功能介紹</h3>${F.map(c=>`<a href="${c.u||'#f-'+c.id}"${c.id===cur?' aria-current="page"':''}>${c.t}</a>`).join('')}</div>`,PM=$('#pick').innerHTML,PF=F.map(c=>`<option value="${c.id}">${c.t}</option>`).join('');
+// 選單一項一頁：網址的 # 指到哪一塊，就只顯示那一頁（和那一個小頁籤）
+const PG=$$('#home>section');
+function page(h){const el=h&&document.getElementById(h),sec=el&&el.closest('#home>section')||PG[0];PG.forEach(x=>x.hidden=x!==sec);$$('#home>.cap').forEach(x=>x.hidden=sec!==PG[0]);
+ const ps=[...sec.querySelectorAll('.panel')],p=el&&el.closest('.panel')||ps[0];ps.forEach(x=>x.hidden=x!==p);sec.querySelectorAll('.tabs a').forEach(a=>cur(a,p&&a.hash==='#'+p.id));return sec.id==='top'?'download':sec.id}
+function cur(a,on){if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+function menu(id){$$('nav a').forEach(a=>{const on=a.hash==='#'+id;cur(a,on);if(on)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40})}
 function go(){const h=location.hash.slice(1),f=h.startsWith('f-'),A=f?F.filter(c=>c.h):M,i=/^[mf]-/.test(h)?A.findIndex(c=>c.id===h.slice(2)):-1,r=i>=0,s=h==='staff';
  $('#reader').hidden=!r;$('#staff').hidden=!s;$('#home').hidden=r||s;
  if(r){const c=A[i],p=A[i-1],n=A[i+1],k0=f?'f':'m',w=f?'項':'章';$('#doc').innerHTML=`${f?'<p><a href="#features">‹ 回功能介紹</a></p>':''}<h1>${c.t}</h1>${c.h}<div class="pn">${p?`<a href="#${k0}-${p.id}">上一${w}：${p.t}</a>`:'<span></span>'}${n?`<a href="#${k0}-${n.id}">下一${w}：${n.t}</a>`:''}</div>`;$('#side').innerHTML=f?fl(c.id):list(c.id);$('#pick').innerHTML=f?PF:PM;$('#pick').value=c.id;
   const k=$('#side [aria-current]');if(k)$('#side').scrollTop=Math.max(0,k.offsetTop-120)}
- const t=r?(jump&&document.getElementById(jump)):h&&!s&&document.getElementById(h);jump='';
+ $('#doc').classList.toggle('fx',!!(r&&f));menu(!$('#home').hidden?page(h):r?(f?'start':'manual'):'');const t=r&&jump&&document.getElementById(jump);jump='';
  if(t)t.scrollIntoView();else scrollTo(0,0)}
-addEventListener('hashchange',go);if(location.hash)go();
+addEventListener('hashchange',go);go();
 }</script></body></html>
