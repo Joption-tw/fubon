@@ -102,6 +102,13 @@ nav a[aria-current]{background:var(--btn);color:#fff;font-weight:700}nav a[aria-
 .doc.fx{columns:2;column-gap:36px}.doc.fx>h1,.doc.fx>.pn,.doc.fx>p:first-child{column-span:all}.doc.fx>h1{font-size:30px;margin-bottom:10px}.doc.fx>p:first-child{margin:0 0 4px}.doc.fx h2{font-size:21px;margin:14px 0 6px;break-after:avoid}.doc.fx li{margin-bottom:3px;break-inside:avoid}.doc.fx ul{margin:0 0 10px}.doc.fx img,.doc.fx .an{break-inside:avoid}.doc.fx .pn{display:none}.doc.fx p{margin-bottom:.6em}
 #reader:has(.fx){padding-block:20px}.side:has(+div .fx){font-size:15px;max-height:calc(100vh - 176px)}.side:has(+div .fx) a{padding:4px 0}.doc.fx>img,.doc.fx p img{width:auto;max-height:24vh}.doc.fx .an{width:auto;max-height:34vh}.doc.fx{line-height:1.6}.doc.fx .btn{min-height:42px;padding:6px 18px;font-size:16px}}
 @media(max-width:700px){#home .steps.three{row-gap:14px}#home .steps b.n{font-size:26px;float:left;margin-right:10px;line-height:1.3}#home .steps li{padding-top:8px}#home .toc:not(.feat) a{padding:7px 0}.feat.one{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 12px;font-size:15.5px}}
+/* 小頁籤要一眼看得出可以點（歐大 2026-12-28）：每個都有框和底色，選到的整塊變色 */
+.tabs{gap:8px;border-bottom:4px solid var(--btn)}
+.tabs a{display:flex;align-items:center;justify-content:center;padding:10px 24px;min-height:48px;border:2px solid var(--tabline);border-bottom:0;border-radius:12px 12px 0 0;background:var(--tab);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer}
+.tabs a:not([aria-current]):hover{background:var(--bg);border-color:var(--btn);color:var(--blue)}
+.tabs a[aria-current]{background:var(--btn);border-color:var(--btn);color:#fff;box-shadow:none}
+:root{--tab:#dcebf7;--tabline:#8fb9dc}
+@media(max-width:700px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tabs:has(a:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.tabs a{padding:8px 6px;font-size:16px;line-height:1.35;text-align:center;text-wrap:balance;border-radius:10px 10px 0 0}.tabs a:nth-child(-n+2):not(:nth-last-child(-n+2)){border-bottom:2px solid var(--tabline);border-radius:10px}.tabs:has(a:nth-child(3):last-child) a{border-bottom:0;border-radius:10px 10px 0 0}}
 /* 撐滿整個畫面（歐大 2026-12-28：下面不可以空一大截）：內容跟著螢幕放大，風險那一行貼在最底下 */
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#home{flex:1;display:flex;flex-direction:column}#home>.band{flex:1;display:flex;flex-direction:column}#home>.band>.in{width:100%;flex:1}#reader,#staff{flex:1}#home>.band>.in.two{align-content:start}
 @media(min-width:901px){:root{--w:min(92vw,1760px)}header,.band,.cap{padding-inline:0!important}.in{width:var(--w)!important;max-width:none}header .in{font-size:clamp(17px,1.12vw,21px)}
