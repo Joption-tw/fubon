@@ -102,6 +102,17 @@ nav a[aria-current]{background:var(--btn);color:#fff;font-weight:700}nav a[aria-
 .doc.fx{columns:2;column-gap:36px}.doc.fx>h1,.doc.fx>.pn,.doc.fx>p:first-child{column-span:all}.doc.fx>h1{font-size:30px;margin-bottom:10px}.doc.fx>p:first-child{margin:0 0 4px}.doc.fx h2{font-size:21px;margin:14px 0 6px;break-after:avoid}.doc.fx li{margin-bottom:3px;break-inside:avoid}.doc.fx ul{margin:0 0 10px}.doc.fx img,.doc.fx .an{break-inside:avoid}.doc.fx .pn{display:none}.doc.fx p{margin-bottom:.6em}
 #reader:has(.fx){padding-block:20px}.side:has(+div .fx){font-size:15px;max-height:calc(100vh - 176px)}.side:has(+div .fx) a{padding:4px 0}.doc.fx>img,.doc.fx p img{width:auto;max-height:24vh}.doc.fx .an{width:auto;max-height:34vh}.doc.fx{line-height:1.6}.doc.fx .btn{min-height:42px;padding:6px 18px;font-size:16px}}
 @media(max-width:700px){#home .steps.three{row-gap:14px}#home .steps b.n{font-size:26px;float:left;margin-right:10px;line-height:1.3}#home .steps li{padding-top:8px}#home .toc:not(.feat) a{padding:7px 0}.feat.one{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 12px;font-size:15.5px}}
+/* 撐滿整個畫面（歐大 2026-12-28：下面不可以空一大截）：內容跟著螢幕放大，風險那一行貼在最底下 */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#home{flex:1;display:flex;flex-direction:column}#home>.band{flex:1;display:flex;flex-direction:column}#home>.band>.in{width:100%;flex:1}#reader,#staff{flex:1}#home>.band>.in.two{align-content:start}
+@media(min-width:901px){:root{--w:min(92vw,1760px)}header,.band,.cap{padding-inline:0!important}.in{width:var(--w)!important;max-width:none}header .in{font-size:clamp(17px,1.12vw,21px)}
+#home>.band>.in,.fit>.in{zoom:var(--z,1);width:calc(var(--w)/var(--z,1))!important}
+#home>.band>.in:not(.two){display:flex;flex-direction:column}#home>.band>.in.two{align-content:center;align-items:center}#home .panel:not([hidden]){flex:1;display:flex;flex-direction:column;justify-content:center}#home .in>.two,#home #toc{margin-block:auto!important}
+#home .feat.one{flex:1;grid-auto-rows:1fr}#home .feat.one .ft{display:flex;flex-direction:column;justify-content:center}
+.fit .side{max-height:calc((100vh - 150px)/var(--z,1))!important}.fit .side a{font-size:calc(clamp(13.5px,2vh,19px)/var(--z,1));line-height:1.5;padding:calc(.35vh/var(--z,1)) 0!important}.fit .side h3{margin-top:0}
+/* 有小頁籤的：標題和頁籤固定大小，切換時不會跳；只放大下面那塊 */
+#home>.band>.tb{zoom:1;width:var(--w)!important}#home .tb>:not(.panel){zoom:var(--h,1)}#home .tb>.panel{zoom:var(--z,1)}
+#home>.band>.in.two{align-content:start;align-items:start}#update .in.two{grid-template-columns:minmax(0,1fr);gap:14px}#update li{margin-bottom:10px}
+.risk summary{font-size:clamp(15px,.95vw,18px)}.cap{font-size:clamp(14px,.85vw,16px)}}
 </style></head><body>
 <header><div class="in"><a class="brand" href="#top"><img src="img/logo.webp" alt="" width="36" height="36"><span>JOption 下單機</span></a>
 <nav aria-label="主選單"><a href="#download">下載</a><a href="#start">第一次用</a><a href="#lazy">懶人包</a><a href="#update">更新</a><a href="#manual">操作手冊</a><a href="#health">健檢工具</a><a href="#faq">常見問題</a></nav></div></header>
@@ -202,16 +213,21 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j)
  const c=e.target.closest('[data-copy]');if(c)navigator.clipboard.writeText($('#'+c.dataset.copy).textContent).then(()=>c.textContent='已複製',()=>{getSelection().selectAllChildren($('#'+c.dataset.copy));c.textContent='已選取，請按複製'})});
 const F=window.FEATURES||[],fl=cur=>`<div><h3>功能介紹</h3>${F.map(c=>`<a href="${c.u||'#f-'+c.id}"${c.id===cur?' aria-current="page"':''}>${c.t}</a>`).join('')}</div>`,PM=$('#pick').innerHTML,PF=F.map(c=>`<option value="${c.id}">${c.t}</option>`).join('');
 // 選單一項一頁：網址的 # 指到哪一塊，就只顯示那一頁（和那一個小頁籤）
-const PG=$$('#home>section');
+const PG=$$('#home>section');$$('.panel').forEach(p=>p.parentNode.classList.add('tb'));
 function page(h){const el=h&&document.getElementById(h),sec=el&&el.closest('#home>section')||PG[0];PG.forEach(x=>x.hidden=x!==sec);$$('#home>.cap').forEach(x=>x.hidden=sec!==PG[0]);
  const ps=[...sec.querySelectorAll('.panel')],p=el&&el.closest('.panel')||ps[0];ps.forEach(x=>x.hidden=x!==p);sec.querySelectorAll('.tabs a').forEach(a=>cur(a,p&&a.hash==='#'+p.id));return sec.id==='top'?'download':sec.id}
+// 內容放大到剛好撐滿畫面；手機和手冊章節不用
+let late=[];const over=()=>{if(!$('#reader').hidden&&document.documentElement.scrollHeight>innerHeight)fit()};
+function fit(){const R=document.documentElement,rd=$('#reader');rd.classList.toggle('fit',$('#doc').classList.contains('fx')&&!rd.hidden);R.style.setProperty('--z',1);if(innerWidth<901||$('#home').hidden&&!rd.classList.contains('fit'))return;
+ const W=$('header .in').clientWidth;R.style.setProperty('--h',Math.max(1,Math.min(1.45,innerHeight/680,W/1180)));const ok=z=>{R.style.setProperty('--z',z);return R.scrollHeight<=innerHeight&&R.scrollWidth<=innerWidth&&$('#doc').scrollWidth<=$('#doc').clientWidth+1};let lo=.85,hi=Math.max(1,Math.min(1.9,W/900));if(ok(hi))return;for(let i=0;i<7;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}R.style.setProperty('--z',lo)}
+let ft;const refit=()=>{clearTimeout(ft);ft=setTimeout(fit,60)};addEventListener('resize',refit);addEventListener('load',fit);document.addEventListener('load',e=>{if(e.target.tagName==='IMG')refit()},true);document.fonts&&document.fonts.ready.then(fit);
 function cur(a,on){if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
 function menu(id){$$('nav a').forEach(a=>{const on=a.hash==='#'+id;cur(a,on);if(on)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40})}
 function go(){const h=location.hash.slice(1),f=h.startsWith('f-'),A=f?F.filter(c=>c.h):M,i=/^[mf]-/.test(h)?A.findIndex(c=>c.id===h.slice(2)):-1,r=i>=0,s=h==='staff';
  $('#reader').hidden=!r;$('#staff').hidden=!s;$('#home').hidden=r||s;
  if(r){const c=A[i],p=A[i-1],n=A[i+1],k0=f?'f':'m',w=f?'項':'章';$('#doc').innerHTML=`${f?'<p><a href="#features">‹ 回功能介紹</a></p>':''}<h1>${c.t}</h1>${c.h}<div class="pn">${p?`<a href="#${k0}-${p.id}">上一${w}：${p.t}</a>`:'<span></span>'}${n?`<a href="#${k0}-${n.id}">下一${w}：${n.t}</a>`:''}</div>`;$('#side').innerHTML=f?fl(c.id):list(c.id);$('#pick').innerHTML=f?PF:PM;$('#pick').value=c.id;
   const k=$('#side [aria-current]');if(k)$('#side').scrollTop=Math.max(0,k.offsetTop-120)}
- $('#doc').classList.toggle('fx',!!(r&&f));menu(!$('#home').hidden?page(h):r?(f?'start':'manual'):'');const t=r&&jump&&document.getElementById(jump);jump='';
+ $('#doc').classList.toggle('fx',!!(r&&f));menu(!$('#home').hidden?page(h):r?(f?'start':'manual'):'');if(r&&f){$$('#doc img').forEach(i=>{i.loading='eager';if(!i.complete)i.addEventListener('load',()=>requestAnimationFrame(fit))});late.forEach(clearTimeout);late=[150,500,1500].map(t=>setTimeout(()=>{if($('#reader').classList.contains('fit'))over()},t))}fit();const t=r&&jump&&document.getElementById(jump);jump='';
  if(t)t.scrollIntoView();else scrollTo(0,0)}
 addEventListener('hashchange',go);go();
 }</script></body></html>
